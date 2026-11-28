@@ -1,0 +1,123 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Adapted from power.sas: the %import_sheet macro, called for two regions.
+5             Only the data source changed: the PROC IMPORT inside the macro is replaced
+6             by a call to %mock_sheet, which builds a small table with the same columns
+7             (first column named by its sheet column letter, as an import with a blank header gives). */
+8
+9          libname GENCAP ".";
+NOTE: Library GENCAP assigned path=..
+10
+11         %macro mock_sheet(region, startcol);
+12           data GENCAP.gen_&region.;
+13             input &startcol. Black_coal Brown_coal Natural_gas Oil_products Hydro Biomass Wind Large_scale_solar_PV Rooftop_solar_PV;
+14             datalines;
+21         ;
+22           run;
+23         %mend;
+24
+25         %macro import_sheet(region, startcol, endcol);
+26         	%put Importing generation data for &region. (columns &startcol. - &endcol.);
+27
+28         	options validvarname=v7;
+29
+30         	/* PROC IMPORT of the xlsx range replaced by the mock table */
+31         	%mock_sheet(&region., &startcol.);
+32
+33         	data GENCAP.gen_&region.;
+34         		set GENCAP.gen_&region.;
+35
+36         		* add the region name to each row;
+37         		length Region $ 9;
+38         		Region = "&region.";
+39
+40         		* column name for Year is missing on the spreadsheet, fix it up here;
+41         		rename &startcol. = year;
+42
+43         		* calculate the stuff Chris wants;
+44         		non_renewable = sum(black_coal, brown_coal, natural_gas, oil_products);
+45         		renewable = sum(hydro, biomass, wind, large_scale_solar_pv, rooftop_solar_pv);
+46         		total = sum(non_renewable, renewable);
+47         		renewable_diff = sum(non_renewable, -1 * renewable);
+48         		renewable_ratio = divide(renewable, total);
+49
+50         		* label and format;
+51         		label
+52         			&startcol.="Year" non_renewable="Non-renewable" renewable="Renewable" total="Total"
+53         			renewable_diff="Renewable shortfall" renewable_ratio="Renewable %";
+54         		format renewable_ratio percent.;
+55         		format non_renewable renewable total renewable_diff comma12.0;
+56
+57         	run;
+58
+59         	* print the first obs where renewable >= non_renewable;
+60
+61         	title "Renewable energy generation (&region., GWh)";
+62         	title2 "Year when &region. will reach 50% renewable generation";
+63         	proc print data=GENCAP.gen_&region.(obs=1) noobs label;
+64         		var region year renewable_ratio non_renewable renewable;
+65         		where renewable >= non_renewable;
+66         	run;
+67
+68         	* print renewables ratio and difference for 2023;
+69
+70         	title2 "Renewable generation shortfall in 2023";
+71         	proc print data=GENCAP.gen_&region.(obs=1) noobs label;
+72         		var region year renewable_ratio renewable_diff;
+73         		where year = 2023;
+74         	run;
+75
+76         %mend;
+77
+78         %import_sheet(Australia, 	B,  	K);
+Importing generation data for Australia (columns B - K)
+NOTE: Option VALIDVARNAME changed to V7.
+NOTE: DATA GENCAP.GEN_AUSTRALIA
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set GENCAP.GEN_AUSTRALIA has 6 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA GENCAP.GEN_AUSTRALIA
+
+
+NOTE: There were 6 observations read from the data set GENCAP.GEN_AUSTRALIA.
+NOTE: The data set GENCAP.GEN_AUSTRALIA has 6 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=GENCAP.GEN_AUSTRALIA
+
+NOTE: PROC PRINT completed: 1 observations printed, 5 variables
+NOTE: PROC PRINT data=GENCAP.GEN_AUSTRALIA
+
+NOTE: PROC PRINT completed: 1 observations printed, 4 variables
+79         %import_sheet(NSW, 			M,  	V);
+Importing generation data for NSW (columns M - V)
+NOTE: Option VALIDVARNAME changed to V7.
+NOTE: DATA GENCAP.GEN_NSW
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set GENCAP.GEN_NSW has 6 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA GENCAP.GEN_NSW
+
+
+NOTE: There were 6 observations read from the data set GENCAP.GEN_NSW.
+NOTE: The data set GENCAP.GEN_NSW has 6 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=GENCAP.GEN_NSW
+
+NOTE: PROC PRINT completed: 1 observations printed, 5 variables
+NOTE: PROC PRINT data=GENCAP.GEN_NSW
+
+NOTE: PROC PRINT completed: 1 observations printed, 4 variables

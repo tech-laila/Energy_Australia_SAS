@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_import_sheet",
+  "source_file": "power.sas",
+  "source_blob_sha": "29a2a9e84804b5ef0eda5c65bd774a02c530cb92",
+  "source_commit": "13cbb1b3be7c0e782ae3d4cff5eb4ab255a1f384",
+  "notes": "The %import_sheet macro called for Australia and NSW; PROC IMPORT inside it replaced by a mock table with the same columns."
+}

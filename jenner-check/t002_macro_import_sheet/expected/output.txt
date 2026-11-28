@@ -1,0 +1,36 @@
+                                      Renewable energy generation (Australia, GWh)                                     1
+                                                                                 09:29 Saturday, November 28, 2026
+                                Year when Australia will reach 50% renewable generation
+
+                                                 Renewable
+                            Region       Year        %        Non-renewable       Renewable
+
+                            Australia    2025        56%             10,600          13,510
+
+                                      Renewable energy generation (Australia, GWh)                                     2
+                                                                                 09:29 Saturday, November 28, 2026
+                                         Renewable generation shortfall in 2023
+
+                                                          Renewable       Renewable
+                                     Region       Year        %           shortfall
+
+                                     Australia    2023        39%             5,120
+
+                                         Renewable energy generation (NSW, GWh)                                        3
+                                                                                 09:29 Saturday, November 28, 2026
+                                   Year when NSW will reach 50% renewable generation
+
+                                                Renewable
+                              Region    Year        %        Non-renewable       Renewable
+
+                               NSW      2025        56%             10,600          13,510
+
+                                         Renewable energy generation (NSW, GWh)                                        4
+                                                                                 09:29 Saturday, November 28, 2026
+                                         Renewable generation shortfall in 2023
+
+                                                        Renewable       Renewable
+                                      Region    Year        %           shortfall
+
+                                       NSW      2023        39%             5,120
+

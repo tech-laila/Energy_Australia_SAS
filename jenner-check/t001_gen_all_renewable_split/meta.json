@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_gen_all_renewable_split",
+  "source_file": "power.sas",
+  "source_blob_sha": "29a2a9e84804b5ef0eda5c65bd774a02c530cb92",
+  "source_commit": "13cbb1b3be7c0e782ae3d4cff5eb4ab255a1f384",
+  "notes": "Questions 3.3-3.5 of power.sas (contents, derived renewable/non-renewable columns, print for 2027); PROC IMPORT replaced by a 7-row mock table with the same column names."
+}
